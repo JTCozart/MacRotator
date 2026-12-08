@@ -18,6 +18,8 @@ public sealed class SystemWifiAdapterGateway : IWifiAdapterGateway
     {
         IReadOnlyList<WifiAdapter> adapters = NetworkInterface.GetAllNetworkInterfaces()
             .Where(nic => nic.NetworkInterfaceType == NetworkInterfaceType.Wireless80211)
+            .Where(nic => nic.OperationalStatus == OperationalStatus.Up)
+            .Where(nic => WifiAdapterName.IsPhysicalAdapter(nic.Description))
             .Select(ToAdapter)
             .ToList();
         return Task.FromResult(adapters);
