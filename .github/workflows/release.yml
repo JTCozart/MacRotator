@@ -1,0 +1,59 @@
+name: Release
+
+# A version tag builds the installer and publishes it as a GitHub release.
+# vYY.MMDD.HHMM is a stable release, vYY.MMDD.HHMM-rc is a prerelease.
+on:
+  push:
+    tags:
+      - 'v[0-9][0-9].[0-9][0-9][0-9][0-9].[0-9][0-9][0-9][0-9]'
+      - 'v[0-9][0-9].[0-9][0-9][0-9][0-9].[0-9][0-9][0-9][0-9]-rc'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 9.0.320
+
+      - name: Work out the version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v') -replace '-rc$', ''
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "IS_PRERELEASE=$($tag.EndsWith('-rc'))" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Test
+        run: dotnet test tests/MacRotator.Tests -c Release
+
+      - name: Install Inno Setup if the runner lacks it
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Build the installer
+        shell: pwsh
+        run: ./build-installer.ps1 -Version $env:VERSION
+
+      - name: Check the installer exists
+        shell: pwsh
+        run: |
+          $file = Get-Item dist/MacRotator-Setup.exe
+          if ($file.Length -lt 1MB) { throw "Installer is missing or too small" }
+          (Get-FileHash $file -Algorithm SHA256).Hash.ToLower() + "  MacRotator-Setup.exe" | Out-File dist/MacRotator-Setup.exe.sha256 -Encoding ascii
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $flag = if ($env:IS_PRERELEASE -eq 'True') { '--prerelease' } else { '--latest' }
+          gh release create "${{ github.ref_name }}" dist/MacRotator-Setup.exe dist/MacRotator-Setup.exe.sha256 --title "${{ github.ref_name }}" --generate-notes $flag

@@ -1,0 +1,113 @@
+<Window x:Class="MacRotator.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MAC Rotator" Width="560" Height="760" MinWidth="460" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="White" FontFamily="Segoe UI" FontSize="14">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="MAC Rotator" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+            <TextBlock Text="Change your Wi-Fi adapter's address and control Wi-Fi and the hotspot." Foreground="{StaticResource Muted}" Margin="0,2,0,18" TextWrapping="Wrap"/>
+
+            <Border Background="{StaticResource Tint}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,14">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Wi-Fi" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="Turn the wireless radio on or off" Foreground="{StaticResource Muted}" FontSize="12"/>
+                        </StackPanel>
+                        <ToggleButton Grid.Column="1" Style="{StaticResource SwitchStyle}" IsChecked="{Binding IsWifiOn, Mode=TwoWay}" IsEnabled="{Binding CanToggle}"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Wi-Fi hotspot" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="Share this PC's connection" Foreground="{StaticResource Muted}" FontSize="12"/>
+                        </StackPanel>
+                        <ToggleButton Grid.Column="1" Style="{StaticResource SwitchStyle}" IsChecked="{Binding IsHotspotOn, Mode=TwoWay}" IsEnabled="{Binding CanToggle}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Adapter" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                    <ComboBox ItemsSource="{Binding Adapters}" SelectedItem="{Binding SelectedAdapter}" DisplayMemberPath="Description" Margin="0,6,0,10" Padding="6"/>
+                    <TextBlock Text="Current MAC address" Foreground="{StaticResource Muted}" FontSize="12"/>
+                    <TextBlock Text="{Binding CurrentAddressText}" FontFamily="Consolas" FontSize="20" Foreground="{StaticResource Ink}" Margin="0,2,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Randomize MAC" Command="{Binding RotateCommand}" Margin="0,0,8,0"/>
+                        <Button Content="Restore original" Command="{Binding RestoreCommand}" Background="#5B6472"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Steps}" Margin="0,0,0,10">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,3">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Glyph}" Foreground="{StaticResource Accent}" FontWeight="Bold"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding Title}"/>
+                                <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,8">
+                <ProgressBar.Style>
+                    <Style TargetType="ProgressBar">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                    </Style>
+                </ProgressBar.Style>
+            </ProgressBar>
+            <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource Ink}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+            <StackPanel>
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers><DataTrigger Binding="{Binding ShowNetworks}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <Grid Margin="0,0,0,6">
+                    <TextBlock Text="Choose your connection" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource Ink}"/>
+                    <Button Content="Rescan" Command="{Binding RefreshNetworksCommand}" HorizontalAlignment="Right" Padding="10,4" Background="#5B6472"/>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Networks}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="4" Padding="12,8" Margin="0,0,0,6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Ssid}" FontWeight="SemiBold"/>
+                                        <TextBlock Foreground="{StaticResource Muted}" FontSize="12">
+                                            <Run Text="{Binding SignalPercent, Mode=OneWay}"/><Run Text="% signal, "/><Run Text="{Binding Security, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Connect" Padding="12,5" VerticalAlignment="Center"
+                                            Command="{Binding DataContext.ConnectCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsConnected}" Value="True"><Setter Property="Content" Value="Connected"/><Setter Property="IsEnabled" Value="False"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSaved}" Value="False"><Setter Property="Content" Value="Not saved"/><Setter Property="IsEnabled" Value="False"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="Networks marked Not saved need a password. Join them once from the Windows network menu." Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

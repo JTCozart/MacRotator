@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAC Rotator | Randomize your Wi-Fi MAC address on Windows</title>
+  <meta name="description" content="MAC Rotator is a small Windows app that sets a random MAC address on your Wi-Fi adapter, checks the change worked, and lets you pick your connection again. It also toggles Wi-Fi and the mobile hotspot." />
+  <meta name="author" content="Jake Cozart" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#00296c" />
+  <link rel="canonical" href="https://jtcozart.github.io/MacRotator/" />
+  <link rel="icon" type="image/png" href="icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jtcozart.github.io/MacRotator/" />
+  <meta property="og:title" content="MAC Rotator for Windows" />
+  <meta property="og:description" content="Randomize your Wi-Fi MAC address, verify it, and reconnect. Plus one-click Wi-Fi and hotspot switches." />
+  <meta property="og:site_name" content="MAC Rotator" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MAC Rotator for Windows" />
+  <meta name="twitter:description" content="Randomize your Wi-Fi MAC address, verify it, and reconnect." />
+
+  <link rel="preload" href="fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="theme.css" />
+  <style>
+    .card-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-meta { margin: 18px 0 0; color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; }
+    .notes { max-width: 760px; margin: 0 auto; }
+    .notes h3 { margin: 28px 0 6px; font-size: 1.1rem; }
+    .notes p { color: var(--mk-muted); margin: 0; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="icon.png" alt="" width="32" height="32" /> <span>MAC Rotator</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Good to know</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Free for Windows 10 and 11</p>
+      <h1>A new Wi-Fi MAC address in one click.</h1>
+      <p class="lead">MAC Rotator sets a random address on your Wi-Fi adapter, shows you each step, proves the change took effect, and then lets you pick your connection again.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light btn-lg" id="download" href="https://github.com/JTCozart/MacRotator/releases/latest">Download for Windows</a>
+        <a class="btn btn-outline-light btn-lg" href="#how">See how it works</a>
+      </div>
+      <p class="hero-meta" id="download-meta">The installer adds a Start menu entry and a desktop shortcut.</p>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2 class="section-title">Small app, three jobs done well</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></div><h3>Random MAC address</h3><p>Generates a valid, locally administered address and applies it to the adapter you choose. One click brings the original back.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Checked, not assumed</h3><p>After the adapter restarts, the app reads the address back. If the driver ignored the change, it tells you and restores the original.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div><h3>Pick your connection</h3><p>Once Wi-Fi is back, a list of nearby networks appears with signal strength. Saved networks connect with one click.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div><h3>Wi-Fi switch</h3><p>Turn the wireless radio on or off without digging through Settings.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M8.5 15.5a5 5 0 0 1 0-7"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Hotspot switch</h3><p>Start or stop the Windows mobile hotspot to share your PC's connection with other devices.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div><h3>Installs like any app</h3><p>A normal Windows installer with an uninstaller, a Start menu entry and a desktop shortcut. No runtime to install first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Progress you can see</p>
+        <h2 class="section-title">Six steps, each one reported</h2>
+        <p class="section-sub">The app never leaves you guessing what it is doing to your network.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><h3>Create</h3><p>A random address is generated that is safe for a Wi-Fi adapter to use.</p></div>
+        <div class="step"><span class="step-num">2</span><h3>Apply</h3><p>The address is written to the adapter's driver settings.</p></div>
+        <div class="step"><span class="step-num">3</span><h3>Restart</h3><p>The adapter restarts so Windows picks up the new address.</p></div>
+        <div class="step"><span class="step-num">4</span><h3>Wait</h3><p>The app waits for the adapter to come back online.</p></div>
+        <div class="step"><span class="step-num">5</span><h3>Verify</h3><p>The address is read back and compared with the one requested.</p></div>
+        <div class="step"><span class="step-num">6</span><h3>Reconnect</h3><p>Windows rejoins Wi-Fi if it can, and you choose a network if it cannot.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Good to know</p>
+        <h2 class="section-title">Honest limits</h2>
+      </div>
+      <div class="notes">
+        <h3>It asks for administrator permission</h3>
+        <p>Changing an adapter's address and restarting it are administrator actions in Windows, so the app asks for approval each time it opens.</p>
+        <h3>Some drivers ignore address changes</h3>
+        <p>A few Wi-Fi drivers do not support a custom address. The app detects this during the verify step, restores your original address and tells you.</p>
+        <h3>New networks need a saved password</h3>
+        <p>Networks you have joined before connect with one click. A network that is new to this PC must be joined once from the Windows network menu.</p>
+        <h3>The hotspot needs something to share</h3>
+        <p>Windows can only start a hotspot while the PC has an internet connection to share, and your adapter must support it.</p>
+        <h3>Use it on your own devices</h3>
+        <p>Randomizing your address is a privacy feature built into Windows itself. Only use this on devices and networks where you are allowed to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="download-section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Get it</p>
+        <h2 class="section-title">Always the latest version</h2>
+        <p class="section-sub" id="download-detail">Download the installer, run it, and tick the desktop shortcut option.</p>
+      </div>
+      <p style="text-align:center"><a class="btn btn-primary btn-lg" id="download-bottom" href="https://github.com/JTCozart/MacRotator/releases/latest">Download for Windows</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2>Ready for a fresh address?</h2>
+      <a class="btn btn-primary" href="#download">Download MAC Rotator</a>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="icon.png" alt="" width="32" height="32" /> <span>MAC Rotator</span></a>
+        <p>A small Windows app that randomizes your Wi-Fi MAC address and switches Wi-Fi and the hotspot.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="MAC Rotator">
+        <h3>MAC Rotator</h3>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="https://github.com/JTCozart/MacRotator/releases">All releases</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Cozart Consulting">
+        <h3>Cozart Consulting</h3>
+        <ul>
+          <li><a href="https://cozartconsulting.com/">Custom software</a></li>
+          <li><a href="https://cozartconsulting.com/#work">More projects</a></li>
+          <li><a href="https://github.com/JTCozart">GitHub</a></li>
+          <li><a href="https://cozartconsulting.com/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> MAC Rotator. Designed and built by <a href="https://cozartconsulting.com/">Cozart Consulting</a>, Knoxville, TN.</span>
+      <span class="theme-credit">Theme adapted from <a href="https://www.figma.com/community/file/1479561357645494407">Housefix</a> by Al Razi Siam, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Point the buttons straight at the newest installer. Without this the buttons open the releases page.
+  fetch('https://api.github.com/repos/JTCozart/MacRotator/releases/latest')
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (release) {
+      if (!release) return;
+      var asset = (release.assets || []).find(function (a) { return /Setup\.exe$/i.test(a.name); });
+      if (!asset) return;
+      var megabytes = (asset.size / 1048576).toFixed(0);
+      var published = new Date(release.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      ['download', 'download-bottom'].forEach(function (id) {
+        var button = document.getElementById(id);
+        button.href = asset.browser_download_url;
+        button.textContent = 'Download ' + release.tag_name + ' for Windows';
+      });
+      document.getElementById('download-meta').textContent = 'Version ' + release.tag_name + ', ' + megabytes + ' MB, released ' + published + '.';
+      document.getElementById('download-detail').textContent = 'Latest: ' + release.tag_name + ' (' + megabytes + ' MB). Run the installer and tick the desktop shortcut option.';
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>

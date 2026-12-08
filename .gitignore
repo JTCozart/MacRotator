@@ -1,0 +1,6 @@
+bin/
+obj/
+out/
+dist/
+TestResults/
+.vs/

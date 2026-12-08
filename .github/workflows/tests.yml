@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 9.0.320
+      - run: dotnet restore
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet test tests/MacRotator.Tests -c Release --no-build
